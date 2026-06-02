@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRFS | Middlesbrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#050508;
+--accent:#6366f1;
+--accent2:#8b5cf6;
+--text:#fff;
+--muted:#94a3b8;
+--glass:rgba(255,255,255,.05);
+--stroke:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+.bg{
+position:fixed;inset:0;z-index:-2;
+background:
+radial-gradient(circle at 20% 20%, rgba(99,102,241,.25), transparent 35%),
+radial-gradient(circle at 80% 30%, rgba(139,92,246,.2), transparent 35%),
+radial-gradient(circle at 50% 90%, rgba(99,102,241,.15), transparent 40%);
+animation:move 15s infinite alternate ease-in-out;
+}
+@keyframes move{100%{transform:scale(1.15) rotate(5deg)}}
+.cursor-glow{
+position:fixed;width:300px;height:300px;border-radius:50%;
+pointer-events:none;z-index:-1;
+background:radial-gradient(circle, rgba(99,102,241,.2), transparent 70%);
+transform:translate(-50%,-50%);
+}
+nav{
+position:fixed;top:0;width:100%;z-index:1000;
+backdrop-filter:blur(20px);
+background:rgba(0,0,0,.5);
+border-bottom:1px solid var(--stroke);
+}
+.nav-wrap{max-width:1200px;margin:auto;padding:15px 20px;display:flex;gap:20px;align-items:center}
+.logo{font-weight:900}
+.links{display:flex;gap:10px;overflow:auto}
+.links button{
+background:none;border:none;color:var(--muted);
+padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:700
+}
+.links button.active,.links button:hover{
+background:var(--glass);color:white
+}
+.page{display:none;max-width:1200px;margin:auto;padding:120px 20px 50px}
+.page.active{display:block}
+.hero{text-align:center;padding:60px 0}
+.hero h1{
+font-size:clamp(3rem,8vw,6rem);
+background:linear-gradient(135deg,#fff,#8b5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--muted);max-width:700px;margin:20px auto;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{
+background:var(--glass);
+border:1px solid var(--stroke);
+backdrop-filter:blur(25px);
+border-radius:24px;
+padding:25px;
+transition:.3s;
+}
+.card:hover{transform:translateY(-8px)}
+.stat{text-align:center}
+.stat h2{font-size:2.5rem}
+.item{padding:12px;border-radius:12px;background:rgba(255,255,255,.03);margin-top:8px}
+.item:hover{background:rgba(255,215,0,.08)}
+.search{
+width:100%;padding:14px;margin-bottom:20px;
+border-radius:12px;border:1px solid var(--stroke);
+background:rgba(255,255,255,.04);color:white;
+}
+.input{
+width:100%;padding:14px;margin-bottom:10px;
+border-radius:12px;border:1px solid var(--stroke);
+background:rgba(255,255,255,.04);color:white;
+}
+.btn{
+width:100%;padding:15px;border:none;border-radius:12px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:white;font-weight:800;cursor:pointer;
+}
+.manager{text-align:center}
+.avatar{
+width:90px;height:90px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+margin:auto auto 15px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+font-size:2rem;font-weight:900;
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="cursor-glow"></div>
+
+<nav>
+<div class="nav-wrap">
+<div class="logo">VRFS</div>
+<div class="links">
+<button class="active" onclick="showPage('home',this)">Overview</button>
+<button onclick="showPage('history',this)">History</button>
+<button onclick="showPage('roster',this)">Roster</button>
+<button onclick="showPage('trophies',this)">Trophies</button>
+<button onclick="showPage('apply',this)">Apply</button>
+<button onclick="showPage('managers',this)">Managers</button>
+</div>
+</div>
+</nav>
+
+<div id="home" class="page active">
+<div class="hero">
+<h1>MIDDLESBROUGH</h1>
+<p>One of the most recognised VR football clubs, competing across dozens of leagues and building a legacy since 2025.</p>
+</div>
+<div class="grid">
+<div class="card stat"><h2>16</h2><p>Players</p></div>
+<div class="card stat"><h2>4</h2><p>Sponsor Trophies</p></div>
+<div class="card stat"><h2>32</h2><p>Leagues</p></div>
+</div>
+</div>
+
+<div id="history" class="page">
+<div class="card">
+<h2>Club History</h2><br>
+<p style="color:#94a3b8;line-height:2">
+It all started in mid 2025 when Hazzo, Brolo and Salah created the club. Since then, the team has grown into one of the most recognised clubs in VDL history. As of June 2026, the club has won four sponsored trophies and continues to compete at the highest level of VR football.
+</p>
+</div>
+</div>
+
+<div id="roster" class="page">
+<input class="search" id="search" placeholder="Search players..." onkeyup="filterPlayers()">
+<div class="card">
+<div id="players">
+<div class="item">GK - S14.</div>
+<div class="item">LB - ItzDutch</div>
+<div class="item">CB - TRIZZY LOWKEY</div>
+<div class="item">RB - ICARDI</div>
+<div class="item">CM - Fuglas</div>
+<div class="item">CM - SALAH.</div>
+<div class="item">LW - India Curry</div>
+<div class="item">ST - Breadcrumbs</div>
+<div class="item">RW - JOYFUL</div>
+</div>
+</div>
+</div>
+
+<div id="trophies" class="page">
+<div class="card">
+<h2>Trophies</h2>
+<div class="item">🏆 FA CUP (Emirates)</div>
+<div class="item">🏆 Club World Cup</div>
+<div class="item">🏆 VSL Division Promotion</div>
+<div class="item">🏆 UVBL Cup</div>
+</div>
+</div>
+
+<div id="apply" class="page">
+<div class="card">
+<h2>Apply</h2><br>
+<input class="input" placeholder="Experience">
+<input class="input" placeholder="Previous Leagues">
+<input class="input" placeholder="Position">
+<input class="input" placeholder="Age">
+<input class="input" placeholder="Overall">
+<button class="btn" onclick="apply()">Submit Application</button>
+<div id="success"></div>
+</div>
+</div>
+
+<div id="managers" class="page">
+<div class="grid">
+<div class="card manager"><div class="avatar">H</div><h2>Hazzo</h2><p>Owner</p></div>
+<div class="card manager"><div class="avatar">B</div><h2>Brolo</h2><p>Manager</p></div>
+<div class="card manager"><div class="avatar">S</div><h2>Salah</h2><p>Staff</p></div>
+</div>
+</div>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.links button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+document.addEventListener('mousemove',e=>{
+const g=document.querySelector('.cursor-glow');
+g.style.left=e.clientX+'px';
+g.style.top=e.clientY+'px';
+});
+
+function apply(){
+document.getElementById('success').innerHTML=
+'<div style="margin-top:15px;padding:15px;border-radius:12px;background:rgba(34,197,94,.15)">✓ Application Submitted Successfully</div>';
+}
+
+function filterPlayers(){
+let v=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#players .item').forEach(i=>{
+i.style.display=i.textContent.toLowerCase().includes(v)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
